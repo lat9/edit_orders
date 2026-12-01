@@ -3,7 +3,7 @@
 // Part of the "Edit Orders" plugin by Cindy Merkin
 // Copyright (c) 2024-2026 Vinos de Frutas Tropicales
 //
-// Last updated: v5.0.4
+// Last updated: v5.0.6
 //
 use Zencart\Plugins\Admin\EditOrders\EditOrders;
 use Zencart\Plugins\Admin\EditOrders\EoAttributes;
@@ -16,6 +16,29 @@ class zcAjaxEditOrdersAdmin
 {
     use InteractsWithPlugins;
     use NotifierManager;
+
+    // -----
+    // Used by zc230+ ajax.php to further ensure proper AJAX access.
+    //
+    public const ALLOWED_METHODS = [
+        'updateAddress',
+        'setCalculationMethod',
+        'setPaymentMethod',
+        'addComment',
+        'removeComment',
+        'getChangesModal',
+        'getOrderTotalUpdateModal',
+        'getOrderTotalAddModal',
+        'getNewProductUpdateModal',
+        'addNewProductStart',
+        'newProductSearch',
+        'getProductsInCategory',
+        'newProductChosen',
+        'recalculateNewProduct',
+        'addNewProduct',
+        'addOrUpdateOrderTotal',
+        'updateProduct',
+    ];
 
     // -----
     // Update one of the order's addresses, returning the HTML to
