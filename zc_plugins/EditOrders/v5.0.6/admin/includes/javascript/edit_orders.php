@@ -4,7 +4,7 @@
 //
 // Copyright (c) 2003-2026 The zen-cart developers
 //
-// Last modified v5.0.4
+// Last modified v5.0.6
 //
 // For versions prior to v5.0.0, this code was in-line in /admin/edit_orders.php.
 //
@@ -220,6 +220,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=updateAddress',
             data: theForm.serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             if (response.status === 'error') {
                 $.each(response.error_messages, function(field_id, message) {
                     $('#'+field_id).addClass('border-danger').after('<span class="eo-field-error text-danger">'+message+'</span>');
@@ -265,6 +266,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
                 uprid: $(this).attr('data-uprid'),
             }
         }).done(function(response) {
+            checkForRedirect(response);
             $('#prod-edit-modal .modal-content').html(response.modal_content);
             $('#prod-edit-modal').modal();
         });
@@ -280,6 +282,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=updateProduct',
             data: $('#prod-update-form').serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             if (response.status === 'error') {
                 $('#prod-updated').removeClass('border-danger');
                 $('#prod-updated span.eo-field-error').remove();
@@ -307,6 +310,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
         zcJS.ajax({
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=addNewProductStart',
         }).done(function(response) {
+            checkForRedirect(response);
             $('#prod-edit-modal .modal-content').html(response.modal_content);
             $('#prod-edit-modal').modal();
         });
@@ -317,6 +321,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=newProductSearch',
             data: $(this).closest('form').serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             $('#search-results').html(response.modal_content);
         });
     });
@@ -326,6 +331,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=getProductsInCategory',
             data: $(this).closest('form').serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             $('#cat-results').html(response.modal_content);
         });
     });
@@ -335,6 +341,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=newProductChosen',
             data: $(this).closest('form').serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             $('#prod-edit-modal .modal-content').html(response.modal_content);
             $('#prod-edit-modal').modal();
         });
@@ -345,6 +352,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=recalculateNewProduct',
             data: $(this).closest('form').serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             $('#prod-edit-modal .modal-content').html(response.modal_content);
             $('#prod-edit-modal').modal();
         });
@@ -355,6 +363,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=addNewProduct',
             data: $(this).closest('form').serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             if (response.status === 'error') {
                 $('#prod-add-details').removeClass('border-danger');
                 $('#prod-add-details span.eo-field-error').remove();
@@ -393,6 +402,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
                 ot_class: $(this).attr('data-ot-class'),
             }
         }).done(function(response) {
+            checkForRedirect(response);
             $('#ot-edit-modal .modal-content').html(response.modal_content);
             $('#ot-edit-modal').modal();
         });
@@ -405,6 +415,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
                 ot_class: $('#eo-add-ot-code').find(':selected').val()
             }
         }).done(function(response) {
+            checkForRedirect(response);
             $('#ot-edit-modal .modal-content').html(response.modal_content);
             $('#ot-edit-modal').modal();
         });
@@ -420,6 +431,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=addOrUpdateOrderTotal',
             data: $('#ot-edit-modal form').serializeArray()
         }).done(function(response) {
+            checkForRedirect(response);
             $('#ot-edit-modal').modal('hide');
             if (response.status === 'error') {
                 $('#eo-messages').html(response.message_html);
@@ -449,6 +461,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=addComment',
             data: $('#comment-form').serializeArray(),
         }).done(function(response) {
+            checkForRedirect(response);
             if (response.status === 'ok') {
                 $('#comment-added').val('1').trigger('change');
                 $('#comment-remove').show();
@@ -462,6 +475,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
         zcJS.ajax({
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=removeComment',
         }).done(function(response) {
+            checkForRedirect(response);
             if (response.status === 'ok') {
                 $('#comment-added').val('0').trigger('change');
                 $('#comment-remove').hide();
@@ -490,6 +504,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
                 payment_method: this.value,
             }
         }).done(function(response) {
+            checkForRedirect(response);
             if (response.status === 'ok') {
                 if (response.changed == 1) {
                     $('#pymt-method').addClass('border-warning');
@@ -536,16 +551,24 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
             url: 'ajax.php?act=ajaxEditOrdersAdmin&method=getChangesModal',
             data: $('#update-form').serializeArray(),
         }).done(function(response) {
+            checkForRedirect(response);
             if (response.status === 'ok') {
                 $('#update-modal').html(response.modal_html).modal('show');
             }
         });
     });
-    
+
     $(document).on('click', '#commit-changes', function() {
         $('#update-verify').hide();
         $('#update-form').submit();
     });
+
+    function checkForRedirect(response)
+    {
+        if (response.status === 'redirect') {
+            window.location.href = response.redirect_url;
+        }
+    }
 <?php
 // --------------------
 // END OVERALL HANDLING

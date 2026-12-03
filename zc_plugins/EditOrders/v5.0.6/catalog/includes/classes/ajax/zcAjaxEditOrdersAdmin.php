@@ -29,6 +29,7 @@ class zcAjaxEditOrdersAdmin
         'getChangesModal',
         'getOrderTotalUpdateModal',
         'getOrderTotalAddModal',
+        'getProductUpdateModal',
         'getNewProductUpdateModal',
         'addNewProductStart',
         'newProductSearch',
@@ -47,6 +48,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function updateAddress(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $form_fields = $_POST;
 
         // -----
@@ -163,6 +169,11 @@ class zcAjaxEditOrdersAdmin
 
     public function setCalculationMethod(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         if (!in_array($_POST['payment_calc_method'], ['AutoSpecials', 'Manual'])) {
             $_POST['payment_calc_method'] = 'AutoSpecials';
         }
@@ -174,6 +185,11 @@ class zcAjaxEditOrdersAdmin
 
     public function setPaymentMethod(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         return [
             'status' => 'ok',
             'changed' => $_SESSION['eoChanges']->updatePaymentMethod($_POST['payment_method'] ?? ''),
@@ -182,6 +198,11 @@ class zcAjaxEditOrdersAdmin
 
     public function addComment(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $_SESSION['eoChanges']->addComment($_POST);
 
         return [
@@ -191,6 +212,11 @@ class zcAjaxEditOrdersAdmin
 
     public function removeComment(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $return = $_SESSION['eoChanges']->removeComment();
         $return['status'] = 'ok';
         return $return;
@@ -198,6 +224,11 @@ class zcAjaxEditOrdersAdmin
 
     public function getChangesModal(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $changes = $_SESSION['eoChanges']->getChangedValues();
 
         $modal_html = '';
@@ -393,6 +424,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function getOrderTotalUpdateModal(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $this->loadCurrencies();
 
         return $this->getModalContent('eo_ot_update_modal.php');
@@ -403,6 +439,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function getOrderTotalAddModal(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $this->loadCurrencies();
 
         return $this->getModalContent('eo_ot_add_modal.php');
@@ -413,6 +454,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function getProductUpdateModal(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         return $this->getModalContent('eo_prod_update_modal.php');
     }
 
@@ -422,6 +468,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function addNewProductStart(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $parameters = [
             'prid' => 0,
             'initial_display' => true,
@@ -434,6 +485,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function newProductSearch(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $this->loadCurrencies();
 
         $pulldown = new EoProductPulldown();
@@ -459,6 +515,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function getProductsInCategory(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $this->loadCurrencies();
 
         $pulldown = new EoProductPulldown();
@@ -485,6 +546,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function newProductChosen(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         global $eo, $order;
         $eo = new EditOrders($_SESSION['eoChanges']->getOrderId());
 
@@ -581,6 +647,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function recalculateNewProduct(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         global $eo, $order;
         $eo = new EditOrders($_SESSION['eoChanges']->getOrderId());
 
@@ -619,6 +690,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function addNewProduct(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         global $eo, $order;
         $eo = new EditOrders($_SESSION['eoChanges']->getOrderId());
 
@@ -670,6 +746,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function addOrUpdateOrderTotal(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         $_POST['title'] = rtrim($_POST['title'] ?? $_POST['dc_redeem_code'] ?? '', ' :');
         switch ($_POST['ot_class']) {
             case 'ot_shipping':
@@ -697,6 +778,11 @@ class zcAjaxEditOrdersAdmin
     //
     public function updateProduct(): array
     {
+        $check = $this->checkEoChangesPresent();
+        if ($check !== true) {
+            return $check;
+        }
+
         global $eo;
         $eo = new EditOrders($_SESSION['eoChanges']->getOrderId());
 
@@ -961,6 +1047,26 @@ class zcAjaxEditOrdersAdmin
             'ot_table_html' => $ot_table_html,
             'prod_table_html' => $prod_table_html,
             'shipping_address_html' => $shipping_address_html,
+        ];
+    }
+
+    // -----
+    // Check for the presence of the session's eoChanges object, returning
+    // boolean true if present, else an array to be returned to the jQuery
+    // caller.
+    //
+    protected function checkEoChangesPresent(): bool|array
+    {
+        if (isset($_SESSION['eoChanges']) && is_object($_SESSION['eoChanges']) && str_ends_with(get_class($_SESSION['eoChanges']), '\EoOrderChanges')) {
+            return true;
+        }
+
+        global $messageStack;
+        $messageStack->add_session(ERROR_EDIT_RESTART, 'error');
+
+        return [
+            'status' => 'redirect',
+            'redirect_url' => $_SESSION['eo_restart_url'] ?? zen_href_link(FILENAME_EDIT_ORDERS),
         ];
     }
 

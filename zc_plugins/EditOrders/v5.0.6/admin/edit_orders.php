@@ -4,7 +4,7 @@
 //
 // Copyright (c) 2003, 2026 The zen-cart developers
 //
-// Last modified v5.0.4
+// Last modified v5.0.6
 //
 use Zencart\Plugins\Admin\EditOrders\EditOrders;
 use Zencart\Plugins\Admin\EditOrders\EditOrdersQueryCache;
@@ -305,6 +305,11 @@ foreach ($order->totals as $next_total) {
 // order.
 //
 $_SESSION['cart']->loadFromOrder($order);
+
+// -----
+// Initialize the in-session order currently being edited.
+//
+$_SESSION['eo_restart_url'] = str_replace('&amp;', '&', zen_href_link(FILENAME_EDIT_ORDERS, zen_get_all_get_params()));
 ?>
 <!doctype html>
 <html <?php echo HTML_PARAMS; ?>>
