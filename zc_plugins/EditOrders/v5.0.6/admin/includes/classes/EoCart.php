@@ -3,13 +3,13 @@
 // A 'somewhat' modified shopping-cart class, used when editing an
 // order during admin processing.
 //
-// Last updated: EO v5.0.3
+// Last updated: EO v5.0.6
 //
 namespace Zencart\Plugins\Admin\EditOrders;
 
 use Zencart\Plugins\Admin\EditOrders\EditOrders;
 
-if (!defined('IS_ADMIN_FLAG')) {
+if (!defined('IS_ADMIN_FLAG') || IS_ADMIN_FLAG !== true) {
     die('Illegal Access');
 }
 

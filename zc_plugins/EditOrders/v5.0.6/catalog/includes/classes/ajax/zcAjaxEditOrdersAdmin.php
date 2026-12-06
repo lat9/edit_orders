@@ -12,6 +12,10 @@ use Zencart\Plugins\Admin\EditOrders\EoProductPulldown;
 use Zencart\Traits\InteractsWithPlugins;
 use Zencart\Traits\NotifierManager;
 
+if (!defined('IS_ADMIN_FLAG') || IS_ADMIN_FLAG !== true) {
+    die('Illegal Access');
+}
+
 class zcAjaxEditOrdersAdmin
 {
     use InteractsWithPlugins;

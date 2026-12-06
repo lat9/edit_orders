@@ -3,11 +3,15 @@
 // Part of the Edit Orders plugin by lat9 (lat9@vinosdefrutastropicales.com).
 // Copyright (C) 2016-2026, Vinos de Frutas Tropicales
 //
-// Last updated: EO v5.0.5
+// Last updated: EO v5.0.6
 //
 namespace Zencart\Plugins\Admin\EditOrders;
 
 use Zencart\Traits\NotifierManager;
+
+if (!defined('IS_ADMIN_FLAG') || IS_ADMIN_FLAG !== true) {
+    die('Illegal Access');
+}
 
 class EditOrders
 {

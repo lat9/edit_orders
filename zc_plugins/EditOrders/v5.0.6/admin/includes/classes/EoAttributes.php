@@ -2,11 +2,12 @@
 // -----
 // Part of the "Edit Orders" plugin for Zen Cart.
 //
-// Last modified: EO v5.0.3
+// Last modified: EO v5.0.6
 //
 namespace Zencart\Plugins\Admin\EditOrders;
 
-if (!defined('IS_ADMIN_FLAG')) {
+
+if (!defined('IS_ADMIN_FLAG') || IS_ADMIN_FLAG !== true) {
     die('Illegal Access');
 }
 

@@ -6,7 +6,7 @@
 // Part of the "Edit Orders" plugin by Cindy Merkin
 // Copyright (c) 2024-2026 Vinos de Frutas Tropicales
 //
-// Last updated: v5.0.3
+// Last updated: v5.0.6
 //
 namespace Zencart\Plugins\Admin\EditOrders;
 
@@ -14,7 +14,7 @@ use Zencart\Plugins\Admin\EditOrders\EditOrders;
 use Zencart\Plugins\Admin\EditOrders\EoAttributes;
 use Zencart\Traits\NotifierManager;
 
-if (!defined('IS_ADMIN_FLAG')) {
+if (!defined('IS_ADMIN_FLAG') || IS_ADMIN_FLAG !== true) {
     die('Illegal Access');
 }
 
