@@ -107,14 +107,21 @@ switch ($action) {
             $order_table_updates = $eo->getOrderInfoUpdateSql($original_order->info, $updated_order->info);
         }
         if (!empty($updated_order->customer['changes'])) {
-            $order_table_updates = array_merge($order_table_updates, $eo->getAddressUpdateSql('customers_', $original_order->customer, $updated_order->customer));
+            foreach ($eo->getAddressUpdateSql('customers_', $original_order->customer, $updated_order->customer) as $next_record) {
+                $order_table_updates[] = $next_record;
+            }
         }
         if (!empty($updated_order->delivery['changes'])) {
-            $order_table_updates = array_merge($eo->getAddressUpdateSql('delivery_', $original_order->delivery, $updated_order->delivery));
+            foreach ($eo->getAddressUpdateSql('delivery_', $original_order->delivery, $updated_order->delivery) as $next_record) {
+                $order_table_updates[] = $next_record;
+            }
         }
         if (!empty($updated_order->billing['changes'])) {
-            $order_table_updates = array_merge($eo->getAddressUpdateSql('billing_', $original_order->billing, $updated_order->billing));
+            foreach ($eo->getAddressUpdateSql('billing_', $original_order->billing, $updated_order->billing) as $next_record) {
+                $order_table_updates[] = $next_record;
+            }
         }
+
         if (count($order_table_updates) !== 0) {
             $order_table_updates[] = ['fieldName' => 'last_modified', 'value' => 'now()', 'type' => 'passthru',];
             $db->perform(
